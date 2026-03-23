@@ -1,5 +1,6 @@
 package org.example.resource;
 
+import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.example.dto.MessageResponse;
 import org.example.model.MessageRequest;
 import org.example.service.MessagePublisherService;
@@ -25,11 +26,9 @@ public class MessageResource {
 
     @Inject
     MessagePublisherService publisherService;
-
     @POST
     public Response publishMessage(@NotNull @Valid MessageRequest request) {
         LOG.infof("Received request on virtual thread: %s", Thread.currentThread());
-
         MessageResponse response = publisherService.publishMessage(request);
 
         if (response.isSuccess()) {
